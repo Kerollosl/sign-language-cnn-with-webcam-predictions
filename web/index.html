@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fingerspell to type</title>
+<meta name="claude:search" content="A live American Sign Language fingerspelling reader. Spell a word to your webcam and it types the letters, or play recorded samples. Has a practice mode, an A to Z hand guide and test results. Marigold page with a black stage and a drawn hand. Also called an ASL alphabet recognizer or sign language webcam demo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700&family=Figtree:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="band">
+  <h1>Fingerspell to type</h1>
+  <p>Spell a word in American Sign Language and it types what it reads. Video never leaves your browser.</p>
+</header>
+
+<main class="band" id="app">
+  <section id="stage" aria-label="Camera and hand view">
+    <video id="video" playsinline muted hidden></video>
+    <canvas id="canvas"></canvas>
+    <p id="status" role="status">Loading the model…</p>
+  </section>
+
+  <section id="panel" aria-label="What it reads">
+    <div id="modes" role="group" aria-label="Mode">
+      <button id="mode-type" aria-pressed="true">Type</button>
+      <button id="mode-practice" aria-pressed="false">Practice</button>
+    </div>
+    <p id="hint">Lower your hand to add a space.</p>
+    <output id="typed" aria-live="polite"></output>
+    <div id="guesses" aria-label="Best guesses right now"></div>
+    <div id="edit">
+      <button id="back">Delete</button>
+      <button id="clear">Clear</button>
+      <button id="copy">Copy</button>
+      <button id="skip" hidden>New word</button>
+    </div>
+    <div id="sources">
+      <button id="camera" class="main">Start camera</button>
+      <button id="sample">Play a sample</button>
+    </div>
+  </section>
+</main>
+
+<section class="band" id="guide">
+  <h2>The alphabet</h2>
+  <p>Typical hand for each letter, as a camera sees a right hand. J and Z are drawn with movement; the line shows the path. Pick a letter to enlarge it.</p>
+  <div id="letters"></div>
+</section>
+
+<section class="band" id="results">
+  <h2>How well it reads</h2>
+  <div id="bars"></div>
+  <p id="caveat"></p>
+</section>
+
+<footer class="band">
+  <p>Hand data: <a href="https://www.kaggle.com/datasets/googleai/fsboard">FSboard</a> by Georg et al., CC BY 4.0, recorded by Deaf signers; landmarks were resampled and reduced to one hand. Hand tracking: <a href="https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker">MediaPipe</a>, Apache 2.0. Fingerspelling is one small part of ASL.</p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
