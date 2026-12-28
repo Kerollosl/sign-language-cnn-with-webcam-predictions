@@ -11,6 +11,6 @@ jobs:
         with:
           python-version: '3.12'
       - name: Python syntax
-        run: python -m compileall -q train
+        run: python -m compileall -q train demo.py
       - name: Browser model, camera timing and letter decoding
         run: npm test
