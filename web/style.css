@@ -1,0 +1,68 @@
+:root {
+  color-scheme: light dark;
+  --ground: light-dark(#ffc42e, #211703);
+  --ink: light-dark(#1b1200, #ffe6a6);
+  --soft: light-dark(#ffd970, #3a2a08);
+  --paper: light-dark(#fffaf0, #2b1f07);
+  --stage: #17100a;
+  --skin: #ffc42e;
+  --accent: light-dark(#d02b12, #ff7a5c);
+  --on-accent: light-dark(#fff, #211703);
+}
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 17px/1.5 Figtree, system-ui, sans-serif; overflow-x: clip; }
+.band { padding: clamp(24px, 4vw, 56px) max(16px, calc((100vw - 1240px) / 2), 4vw); }
+h1, h2, #typed, .key b { font-family: Gabarito, Figtree, system-ui, sans-serif; font-weight: 700; line-height: 1.05; margin: 0; }
+h1 { font-size: clamp(32px, 5vw, 52px); }
+h2 { font-size: clamp(28px, 3.5vw, 40px); }
+p { margin: 8px 0 0; max-width: 68ch; }
+a { color: inherit; }
+[hidden] { display: none !important; }
+header.band { padding-bottom: 20px; }
+
+#app { padding-top: 0; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 20px; }
+#stage { position: relative; background: var(--stage); border-radius: 20px; overflow: hidden; min-height: clamp(300px, 44vw, 560px); }
+#stage video, #stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+#stage:not(.live) canvas { object-fit: contain; }
+#stage.live video, #stage.live canvas { transform: scaleX(-1); }
+#status { position: absolute; left: 16px; bottom: 14px; margin: 0; color: #fff3d6; background: #17100ad9; border-radius: 8px; padding: 4px 10px; font-size: 15px; max-width: calc(100% - 32px); }
+#panel { background: var(--paper); border-radius: 20px; padding: clamp(16px, 2vw, 26px); display: flex; flex-direction: column; gap: 14px; }
+#panel p { margin: 0; }
+#typed { display: block; flex: 1; min-height: 2.3em; max-height: 5.5em; overflow-y: auto; font-size: clamp(38px, 5vw, 64px); overflow-wrap: anywhere; white-space: pre-wrap; }
+#typed.cursor::after { content: ""; display: inline-block; width: 4px; height: .85em; margin-left: 4px; background: var(--accent); vertical-align: -.08em; }
+#typed .todo { opacity: .32; }
+#typed .next { text-decoration: underline; text-decoration-thickness: 5px; text-underline-offset: 8px; text-decoration-color: var(--accent); opacity: 1; }
+#guesses { display: grid; gap: 6px; min-height: 84px; }
+.guess { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: center; height: 24px; font-weight: 600; text-transform: uppercase; }
+.guess i { height: 12px; border-radius: 6px; background: var(--ink); min-width: 2px; }
+button { font: 600 16px/1 Figtree, system-ui, sans-serif; min-height: 44px; padding: 0 18px; border: 0; border-radius: 12px; background: var(--soft); color: var(--ink); cursor: pointer; }
+button:hover { filter: brightness(.95); }
+button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+button.main { background: var(--accent); color: var(--on-accent); }
+#modes { display: flex; gap: 6px; }
+#modes [aria-pressed=true] { background: var(--ink); color: var(--paper); }
+#edit, #sources { display: flex; flex-wrap: wrap; gap: 8px; }
+#sources button { flex: 1 1 150px; min-height: 52px; }
+
+#guide { background: var(--stage); color: #fff3d6; }
+#letters { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 10px; margin-top: 24px; }
+.key { position: relative; padding: 0; background: #2a1e10; color: #fff3d6; aspect-ratio: 1; border-radius: 14px; overflow: hidden; }
+.key canvas { width: 100%; height: 100%; display: block; }
+.key b { position: absolute; left: 10px; top: 9px; font-size: 24px; }
+.key.big { grid-column: span 2; grid-row: span 2; }
+
+#bars { display: grid; gap: 16px; margin-top: 22px; }
+.bar { display: grid; gap: 4px; }
+.bar div { display: flex; align-items: center; gap: 12px; }
+.bar i { height: 34px; border-radius: 8px; background: var(--ink); }
+.bar.new i { background: var(--accent); }
+.bar b { font: 700 28px/1 Gabarito, sans-serif; }
+footer { font-size: 15px; background: var(--soft); }
+
+@media (max-width: 760px) {
+  #app { grid-template-columns: minmax(0, 1fr); }
+  #typed { min-height: 1.2em; }
+  #letters { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); }
+}

@@ -1,0 +1,59 @@
+{
+ "vocab": [
+  "",
+  "a",
+  "b",
+  "c",
+  "d",
+  "e",
+  "f",
+  "g",
+  "h",
+  "i",
+  "j",
+  "k",
+  "l",
+  "m",
+  "n",
+  "o",
+  "p",
+  "q",
+  "r",
+  "s",
+  "t",
+  "u",
+  "v",
+  "w",
+  "x",
+  "y",
+  "z",
+  " ",
+  "-",
+  ".",
+  "/"
+ ],
+ "width": 192,
+ "kernel": 7,
+ "dilations": [
+  1,
+  2,
+  4,
+  1,
+  2,
+  4,
+  1,
+  2
+ ],
+ "train": {
+  "clips": 4256,
+  "signers": 94
+ },
+ "test": {
+  "clips": 700,
+  "signers": 15,
+  "letterError": 0.1181,
+  "perfect": 0.3414,
+  "bestSigner": 0.0359,
+  "worstSigner": 0.2669
+ }
+}
