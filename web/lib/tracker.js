@@ -1,5 +1,6 @@
 // Finds one hand in a video frame with MediaPipe and returns its 21 landmarks.
 import { FilesetResolver, HandLandmarker } from '../vendor/mediapipe/vision_bundle.mjs';
+import { loadBytes } from './bytes.js';
 
 const vendor = new URL('../vendor/mediapipe/', import.meta.url);
 
@@ -8,8 +9,9 @@ export async function createTracker() {
     wasmLoaderPath: new URL('vision_wasm_internal.js', vendor).href,
     wasmBinaryPath: new URL('vision_wasm_internal.wasm', vendor).href,
   };
+  const model = await loadBytes(new URL('hand_landmarker.task', vendor).href);
   const open = (delegate) => HandLandmarker.createFromOptions(files, {
-    baseOptions: { modelAssetPath: new URL('hand_landmarker.task', vendor).href, delegate },
+    baseOptions: { modelAssetBuffer: model.slice(), delegate },
     runningMode: 'VIDEO',
     numHands: 1,
   });

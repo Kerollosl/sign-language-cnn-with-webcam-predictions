@@ -45,15 +45,15 @@
   2
  ],
  "train": {
-  "clips": 2179,
+  "clips": 4256,
   "signers": 94
  },
  "test": {
   "clips": 700,
   "signers": 15,
-  "letterError": 0.1466,
-  "perfect": 0.2257,
-  "bestSigner": 0.0594,
-  "worstSigner": 0.3426
+  "letterError": 0.1181,
+  "perfect": 0.3414,
+  "bestSigner": 0.0359,
+  "worstSigner": 0.2669
  }
 }

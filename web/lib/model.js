@@ -1,4 +1,6 @@
 // Runs the trained network one frame at a time in plain JavaScript. Mirrors train/model.py.
+import { loadBytes } from './bytes.js';
+
 const silu = (v) => v / (1 + Math.exp(-v));
 
 export function halfToFloat(h) {
@@ -12,9 +14,9 @@ export class Speller {
   static async load(base) {
     const [config, weights] = await Promise.all([
       fetch(new URL('model.json', base)).then((r) => r.json()),
-      fetch(new URL('weights.bin', base)).then((r) => r.arrayBuffer()),
+      loadBytes(new URL('weights.bin', base).href),
     ]);
-    return new Speller(config, weights);
+    return new Speller(config, weights.buffer);
   }
 
   constructor(config, buffer) {

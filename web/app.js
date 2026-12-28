@@ -117,7 +117,7 @@ async function startCamera() {
     if (run !== state.run) return;
     stop();
     say({
-      NotAllowedError: 'Camera access was declined. You can still play samples.',
+      NotAllowedError: 'The camera was declined or is blocked here. You can still play samples.',
       NotFoundError: 'No camera is available here. You can still play samples.',
       NotReadableError: 'Another app is using the camera.',
     }[error.name] ?? `The camera could not start: ${error.message}`);
